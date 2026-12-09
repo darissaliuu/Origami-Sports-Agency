@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Origami Sport Agency — Athlete & Outreach Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-indigo-600 selection:text-white">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Sidebar -->
+    <aside class="w-full lg:w-64 bg-slate-950 text-slate-200 flex flex-col justify-between shrink-0">
+      <div>
+        <div class="p-6 border-b border-slate-800/80 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-bold text-white tracking-tight text-base">ORIGAMI</div>
+            <div class="text-[11px] uppercase tracking-widest text-indigo-400 font-semibold">Sport Agency</div>
+          </div>
+        </div>
+
+        <nav class="p-4 space-y-1.5" id="sidebarNav">
+          <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium bg-indigo-600 text-white shadow-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            Dashboard
+          </button>
+          <button onclick="switchTab('roster')" data-tab="roster" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-900 transition">
+            <span class="flex items-center gap-3">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              Player Roster & CRM
+            </span>
+            <span id="navRosterCount" class="text-xs bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full">0</span>
+          </button>
+          <button onclick="switchTab('contracts')" data-tab="contracts" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-900 transition">
+            <span class="flex items-center gap-3">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              Contracts & Renewals
+            </span>
+            <span id="navExpiringCount" class="text-xs bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full">0</span>
+          </button>
+          <button onclick="switchTab('scouting')" data-tab="scouting" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-900 transition">
+            <span class="flex items-center gap-3">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              Scouting & Outreach
+            </span>
+            <span id="navScoutingCount" class="text-xs bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-slate-800/80 space-y-3">
+        <div class="bg-slate-900/90 rounded-xl p-3.5 border border-slate-800">
+          <div class="text-xs font-semibold text-white">Local Storage Active</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">All edits save automatically in your browser.</div>
+        </div>
+        <button onclick="resetDemoData()" class="w-full text-xs text-slate-400 hover:text-white py-2 px-3 rounded-lg border border-slate-800 hover:bg-slate-900 transition">
+          Reset Demo Data
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="bg-white border-b border-slate-200 px-6 py-4 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-20">
+        <div>
+          <h1 id="pageTitle" class="text-xl font-bold text-slate-900">Executive Dashboard</h1>
+          <p id="pageSubtitle" class="text-xs text-slate-500 mt-0.5">Origami Sport Agency portfolio, athlete outreach & representation status</p>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button onclick="exportCSV()" class="px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 transition flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            Export CSV
+          </button>
+          <button onclick="openProspectModal()" class="px-3.5 py-2 text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 rounded-xl hover:bg-indigo-100 transition">
+            + Add Prospect
+          </button>
+          <button onclick="openPlayerModal()" class="px-4 py-2 text-xs font-semibold text-white bg-indigo-600 rounded-xl hover:bg-indigo-700 shadow-sm shadow-indigo-600/20 transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            Add Player
+          </button>
+        </div>
+      </header>
+
+      <!-- Tab 1: Dashboard -->
+      <section id="tab-dashboard" class="tab-panel p-6 space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4" id="kpiGrid"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h2 class="text-sm font-bold text-slate-900">Recent Outreach & Player Status</h2>
+                <p class="text-xs text-slate-500">Latest athlete contact dates, response tracking, and contract values</p>
+              </div>
+              <button onclick="switchTab('roster')" class="text-xs font-semibold text-indigo-600 hover:text-indigo-700">View Full Roster →</button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                    <th class="py-2.5 pr-3">Athlete</th>
+                    <th class="py-2.5 px-3">DOB / Age</th>
+                    <th class="py-2.5 px-3">Date of Contact</th>
+                    <th class="py-2.5 px-3">Response</th>
+                    <th class="py-2.5 pl-3 text-right">Market Value</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboardRecentBody" class="divide-y divide-slate-100 text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
+            <div>
+              <h2 class="text-sm font-bold text-slate-900 mb-1">Outreach Response Breakdown</h2>
+              <p class="text-xs text-slate-500 mb-4">Current communication status across represented athletes</p>
+              <div id="responseBreakdown" class="space-y-3"></div>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">Sport Portfolio</h3>
+              <div id="sportBreakdown" class="space-y-2.5"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Roster & CRM -->
+      <section id="tab-roster" class="tab-panel hidden p-6 space-y-5">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center gap-3">
+          <div class="relative flex-1 min-w-[220px]">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input id="searchInput" oninput="renderRoster()" type="text" placeholder="Search name, club, phone, email, @handle..." class="w-full pl-10 pr-4 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+          <select id="sportFilter" onchange="renderRoster()" class="px-3.5 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="All">All Sports</option>
+            <option value="Football">Football</option>
+            <option value="Basketball">Basketball</option>
+            <option value="Tennis">Tennis</option>
+            <option value="Formula Racing">Formula Racing</option>
+            <option value="Track & Field">Track & Field</option>
+          </select>
+          <select id="statusFilter" onchange="renderRoster()" class="px-3.5 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="All">All Contract Statuses</option>
+            <option value="Active">Active</option>
+            <option value="In Negotiation">In Negotiation</option>
+            <option value="Injured">Injured</option>
+            <option value="Free Agent">Free Agent</option>
+          </select>
+          <select id="responseFilter" onchange="renderRoster()" class="px-3.5 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="All">All Outreach Responses</option>
+            <option value="Responded">Responded</option>
+            <option value="Awaiting Reply">Awaiting Reply</option>
+            <option value="Follow-up Needed">Follow-up Needed</option>
+            <option value="No Response">No Response</option>
+          </select>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                  <th class="py-3.5 px-4">Player / Club</th>
+                  <th class="py-3.5 px-4">DOB & Age</th>
+                  <th class="py-3.5 px-4">Contact Info</th>
+                  <th class="py-3.5 px-4">Outreach & Response</th>
+                  <th class="py-3.5 px-4">Status</th>
+                  <th class="py-3.5 px-4 text-right">Value / Comm.</th>
+                  <th class="py-3.5 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="rosterTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 3: Contracts -->
+      <section id="tab-contracts" class="tab-panel hidden p-6 space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h2 class="text-base font-bold text-slate-900">Contract Expiration & Commission Tracker</h2>
+          <p class="text-xs text-slate-500 mt-0.5 mb-4">Sorted by earliest contract end date so agents can prioritize renewals</p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                  <th class="py-3 px-4">Athlete</th>
+                  <th class="py-3 px-4">Current Club</th>
+                  <th class="py-3 px-4">Contract Expiry</th>
+                  <th class="py-3 px-4">Time Remaining</th>
+                  <th class="py-3 px-4">Annual Salary</th>
+                  <th class="py-3 px-4">Agency Fee</th>
+                  <th class="py-3 px-4 text-right">Est. Annual Comm.</th>
+                </tr>
+              </thead>
+              <tbody id="contractsTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 4: Scouting & Outreach -->
+      <section id="tab-scouting" class="tab-panel hidden p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Scouting & Outreach Pipeline</h2>
+            <p class="text-xs text-slate-500">Track prospective athletes, contact dates, replies, and promote signed talent directly to your roster</p>
+          </div>
+          <button onclick="openProspectModal()" class="px-4 py-2 text-xs font-semibold text-white bg-indigo-600 rounded-xl hover:bg-indigo-700 transition">
+            + New Scouting Lead
+          </button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4" id="scoutingBoard"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Player Dossier Drawer -->
+  <div id="dossierBackdrop" onclick="closeDossier()" class="fixed inset-0 bg-slate-950/50 backdrop-blur-xs z-40 hidden"></div>
+  <aside id="dossierDrawer" class="fixed top-0 right-0 h-full w-full max-w-lg bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-200 flex flex-col">
+    <div class="p-6 border-b border-slate-200 flex items-center justify-between">
+      <div>
+        <span id="dossierSportBadge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">Sport</span>
+        <h2 id="dossierName" class="text-xl font-bold text-slate-900 mt-1">Athlete Name</h2>
+        <p id="dossierSub" class="text-xs text-slate-500">Club • Position</p>
+      </div>
+      <button onclick="closeDossier()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100">✕</button>
+    </div>
+
+    <div id="dossierContent" class="p-6 overflow-y-auto flex-1 space-y-6 scrollbar-thin"></div>
+
+    <div class="p-4 border-t border-slate-200 bg-slate-50 flex items-center justify-between gap-3">
+      <button id="dossierDeleteBtn" class="px-3.5 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 rounded-xl transition">Delete Athlete</button>
+      <button id="dossierEditBtn" class="px-4 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl transition">Edit Profile & Outreach</button>
+    </div>
+  </aside>
+
+  <!-- Add / Edit Player Modal -->
+  <div id="playerModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between sticky top-0 bg-white z-10">
+        <h3 id="playerModalTitle" class="text-base font-bold text-slate-900">Add New Player</h3>
+        <button onclick="closePlayerModal()" class="text-slate-400 hover:text-slate-700 p-1">✕</button>
+      </div>
+      <form id="playerForm" onsubmit="savePlayer(event)" class="p-6 space-y-5">
+        <input type="hidden" id="pId">
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-3">1. Personal & Athletic Details</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
+              <input id="pName" required type="text" placeholder="e.g. Mateo Kovacic" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Date of Birth *</label>
+              <input id="pDob" required type="date" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Nationality</label>
+              <input id="pNationality" type="text" placeholder="e.g. Albania / Italy" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Sport *</label>
+              <select id="pSport" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white">
+                <option value="Football">Football</option>
+                <option value="Basketball">Basketball</option>
+                <option value="Tennis">Tennis</option>
+                <option value="Formula Racing">Formula Racing</option>
+                <option value="Track & Field">Track & Field</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Position / Discipline</label>
+              <input id="pPosition" type="text" placeholder="e.g. Attacking Midfielder" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Current Club / Team</label>
+              <input id="pClub" type="text" placeholder="e.g. KF Tirana / Free Agent" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-slate-100">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-3">2. Direct Contact & Outreach Tracking</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Phone / WhatsApp</label>
+              <input id="pPhone" type="text" placeholder="+355 69 000 0000" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
+              <input id="pEmail" type="email" placeholder="player@email.com" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Instagram / Social</label>
+              <input id="pSocial" type="text" placeholder="@username" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Date of Contact</label>
+              <input id="pContactDate" type="date" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Response Status</label>
+              <select id="pResponseStatus" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white">
+                <option value="Responded">Responded</option>
+                <option value="Awaiting Reply">Awaiting Reply</option>
+                <option value="Follow-up Needed">Follow-up Needed</option>
+                <option value="No Response">No Response</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Date of Response</label>
+              <input id="pResponseDate" type="date" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-slate-100">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-3">3. Contract & Valuation</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Representation Status</label>
+              <select id="pStatus" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white">
+                <option value="Active">Active</option>
+                <option value="In Negotiation">In Negotiation</option>
+                <option value="Injured">Injured</option>
+                <option value="Free Agent">Free Agent</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Contract Expiry Date</label>
+              <input id="pContractEnd" type="date" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Market Value (€)</label>
+              <input id="pMarketValue" type="number" min="0" step="10000" value="500000" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Annual Salary (€) & Commission (%)</label>
+              <div class="grid grid-cols-2 gap-2">
+                <input id="pSalary" type="number" min="0" step="5000" value="120000" placeholder="Salary" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                <input id="pCommission" type="number" min="0" max="50" step="0.5" value="10" placeholder="Comm %" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2.5 pt-4 border-t border-slate-200">
+          <button type="button" onclick="closePlayerModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">Cancel</button>
+          <button type="submit" class="px-5 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm">Save Player</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Prospect Modal -->
+  <div id="prospectModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200">
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">Add Scouting Lead</h3>
+        <button onclick="closeProspectModal()" class="text-slate-400 hover:text-slate-700 p-1">✕</button>
+      </div>
+      <form onsubmit="saveProspect(event)" class="p-6 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Player Name *</label>
+            <input id="prName" required type="text" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Date of Birth *</label>
+            <input id="prDob" required type="date" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Sport</label>
+            <select id="prSport" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white">
+              <option value="Football">Football</option>
+              <option value="Basketball">Basketball</option>
+              <option value="Tennis">Tennis</option>
+              <option value="Formula Racing">Formula Racing</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Current Club</label>
+            <input id="prClub" type="text" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Phone / WhatsApp</label>
+            <input id="prPhone" type="text" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Email / Social</label>
+            <input id="prEmail" type="text" placeholder="email or @handle" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Date of Contact</label>
+            <input id="prContactDate" type="date" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Response Status</label>
+            <select id="prResponseStatus" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white">
+              <option value="Awaiting Reply">Awaiting Reply</option>
+              <option value="Responded">Responded</option>
+              <option value="Follow-up Needed">Follow-up Needed</option>
+              <option value="No Response">No Response</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Pipeline Stage</label>
+          <select id="prStage" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white">
+            <option value="Prospect">Prospect</option>
+            <option value="Contacted">Contacted</option>
+            <option value="Negotiating">Negotiating</option>
+            <option value="Signed">Signed</option>
+          </select>
+        </div>
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-200">
+          <button type="button" onclick="closeProspectModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">Cancel</button>
+          <button type="submit" class="px-4 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl">Save Lead</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_PLAYERS = [
+      {
+        id: 'pl-1',
+        name: 'Armando Broja',
+        dob: '2001-09-10',
+        nationality: 'Albania',
+        sport: 'Football',
+        position: 'Centre-Forward',
+        club: 'Everton FC',
+        phone: '+44 7700 900412',
+        email: 'a.broja.mgmt@origamisport.com',
+        social: '@armando.broja',
+        contactDate: '2026-11-28',
+        responseStatus: 'Responded',
+        responseDate: '2026-11-29',
+        status: 'Active',
+        contractEnd: '2027-06-30',
+        marketValue: 18000000,
+        salary: 2400000,
+        commission: 10,
+        notes: [
+          { date: '2026-11-29', text: 'Confirmed winter conditioning plan and sponsorship review call for next week.' }
+        ]
+      },
+      {
+        id: 'pl-2',
+        name: 'Elena Rostova',
+        dob: '2003-04-18',
+        nationality: 'Estonia',
+        sport: 'Tennis',
+        position: 'WTA Singles',
+        club: 'Independent Tour',
+        phone: '+372 5550 1928',
+        email: 'elena.rostova@tennispro.eu',
+        social: '@elenarostova_wta',
+        contactDate: '2026-12-03',
+        responseStatus: 'Awaiting Reply',
+        responseDate: '',
+        status: 'In Negotiation',
+        contractEnd: '2027-03-15',
+        marketValue: 3200000,
+        salary: 680000,
+        commission: 12,
+        notes: [
+          { date: '2026-12-03', text: 'Sent revised apparel endorsement term sheet via WhatsApp and email.' }
+        ]
+      },
+      {
+        id: 'pl-3',
+        name: 'Luka Donat',
+        dob: '2000-07-22',
+        nationality: 'Slovenia',
+        sport: 'Basketball',
+        position: 'Point Guard',
+        club: 'KK Cedevita Olimpija',
+        phone: '+386 41 882 310',
+        email: 'lukadonat.hoops@gmail.com',
+        social: '@lukadonat7',
+        contactDate: '2026-11-15',
+        responseStatus: 'Follow-up Needed',
+        responseDate: '2026-11-18',
+        status: 'Active',
+        contractEnd: '2027-05-31',
+        marketValue: 2100000,
+        salary: 450000,
+        commission: 8,
+        notes: [
+          { date: '2026-11-18', text: 'Interested in EuroCup exit clause options; follow up after Friday game.' }
+        ]
+      },
+      {
+        id: 'pl-4',
+        name: 'Dorian Lekaj',
+        dob: '2005-02-11',
+        nationality: 'Albania',
+        sport: 'Football',
+        position: 'Left Winger',
+        club: 'KF Tirana',
+        phone: '+355 69 441 9021',
+        email: 'dorian.lekaj05@gmail.com',
+        social: '@dorianlekaj11',
+        contactDate: '2026-12-06',
+        responseStatus: 'Responded',
+        responseDate: '2026-12-06',
+        status: 'Active',
+        contractEnd: '2028-06-30',
+        marketValue: 950000,
+        salary: 140000,
+        commission: 10,
+        notes: [
+          { date: '2026-12-06', text: 'Scout interest from Serie B clubs; player replied quickly and shared latest match reels.' }
+        ]
+      }
+    ];
+
+    const DEFAULT_PROSPECTS = [
+      {
+        id: 'pr-1',
+        name: 'Klevis Hoxha',
+        dob: '2006-08-14',
+        sport: 'Football',
+        club: 'FK Partizani U21',
+        phone: '+355 68 210 9934',
+        email: '@klevishoxha_',
+        contactDate: '2026-12-04',
+        responseStatus: 'Responded',
+        stage: 'Negotiating'
+      },
+      {
+        id: 'pr-2',
+        name: 'Sofia Conti',
+        dob: '2004-11-02',
+        sport: 'Track & Field',
+        club: 'Fiamme Gialle',
+        phone: '+39 347 901 2241',
+        email: 'sofia.conti@athletics.it',
+        contactDate: '2026-12-01',
+        responseStatus: 'Awaiting Reply',
+        stage: 'Contacted'
+      },
+      {
+        id: 'pr-3',
+        name: 'Mateo Valenti',
+        dob: '2005-05-29',
+        sport: 'Formula Racing',
+        club: 'Prema F3 Academy',
+        phone: '+39 339 712 8801',
+        email: '@mvalenti_f3',
+        contactDate: '',
+        responseStatus: 'No Response',
+        stage: 'Prospect'
+      }
+    ];
+
+    let players = JSON.parse(localStorage.getItem('origami_players_v2')) || structuredClone(DEFAULT_PLAYERS);
+    let prospects = JSON.parse(localStorage.getItem('origami_prospects_v2')) || structuredClone(DEFAULT_PROSPECTS);
+    let activeDossierId = null;
+
+    function persistData() {
+      localStorage.setItem('origami_players_v2', JSON.stringify(players));
+      localStorage.setItem('origami_prospects_v2', JSON.stringify(prospects));
+    }
+
+    function resetDemoData() {
+      if (!confirm('Reset all players and scouting leads back to the default sample data?')) return;
+      players = structuredClone(DEFAULT_PLAYERS);
+      prospects = structuredClone(DEFAULT_PROSPECTS);
+      persistData();
+      renderAll();
+    }
+
+    function calculateAge(dobString) {
+      if (!dobString) return '—';
+      const dob = new Date(dobString);
+      if (isNaN(dob)) return '—';
+      const today = new Date();
+      let age = today.getFullYear() - dob.getFullYear();
+      const m = today.getMonth() - dob.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+      return age;
+    }
+
+    function formatCurrency(num) {
+      return '€' + Number(num || 0).toLocaleString('en-US');
+    }
+
+    function responseBadge(status) {
+      const map = {
+        'Responded': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        'Awaiting Reply': 'bg-amber-50 text-amber-700 border-amber-200',
+        'Follow-up Needed': 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        'No Response': 'bg-rose-50 text-rose-700 border-rose-200'
+      };
+      const cls = map[status] || 'bg-slate-100 text-slate-700 border-slate-200';
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${cls}">${status || 'Not Contacted'}</span>`;
+    }
+
+    function statusBadge(status) {
+      const map = {
+        'Active': 'bg-emerald-50 text-emerald-700',
+        'In Negotiation': 'bg-amber-50 text-amber-700',
+        'Injured': 'bg-rose-50 text-rose-700',
+        'Free Agent': 'bg-slate-100 text-slate-700'
+      };
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${map[status] || 'bg-slate-100 text-slate-700'}">${status}</span>`;
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + tabName).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? 'nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium bg-indigo-600 text-white shadow-sm transition'
+          : 'nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-900 transition';
+      });
+
+      const titles = {
+        dashboard: ['Executive Dashboard', 'Origami Sport Agency portfolio, athlete outreach & representation status'],
+        roster: ['Player Roster & CRM', 'Full athlete directory with DOB, direct contacts, outreach dates & response status'],
+        contracts: ['Contracts & Renewals', 'Track upcoming contract expirations, annual salaries & agency commissions'],
+        scouting: ['Scouting & Outreach Pipeline', 'Manage prospective signings from initial outreach to official representation']
+      };
+      document.getElementById('pageTitle').textContent = titles[tabName][0];
+      document.getElementById('pageSubtitle').textContent = titles[tabName][1];
+    }
+
+    function renderAll() {
+      document.getElementById('navRosterCount').textContent = players.length;
+      document.getElementById('navScoutingCount').textContent = prospects.length;
+
+      const now = new Date();
+      const expiringSoon = players.filter(p => {
+        if (!p.contractEnd) return false;
+        const diffDays = (new Date(p.contractEnd) - now) / (1000 * 60 * 60 * 24);
+        return diffDays <= 365;
+      }).length;
+      document.getElementById('navExpiringCount').textContent = expiringSoon;
+
+      renderDashboard();
+      renderRoster();
+      renderContracts();
+      renderScouting();
+    }
+
+    function renderDashboard() {
+      const totalValue = players.reduce((s, p) => s + Number(p.marketValue || 0), 0);
+      const totalComm = players.reduce((s, p) => s + (Number(p.salary || 0) * (Number(p.commission || 0) / 100)), 0);
+      const respondedCount = players.filter(p => p.responseStatus === 'Responded').length;
+      const awaitingCount = players.filter(p => p.responseStatus === 'Awaiting Reply' || p.responseStatus === 'Follow-up Needed').length;
+
+      document.getElementById('kpiGrid').innerHTML = `
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500">Represented Athletes</div>
+          <div class="text-2xl font-extrabold text-slate-900 mt-1">${players.length}</div>
+          <div class="text-xs text-emerald-600 font-medium mt-1">${respondedCount} responded to latest outreach</div>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500">Pending Replies / Follow-ups</div>
+          <div class="text-2xl font-extrabold text-amber-600 mt-1">${awaitingCount}</div>
+          <div class="text-xs text-slate-500 mt-1">Active outreach threads</div>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500">Portfolio Market Value</div>
+          <div class="text-2xl font-extrabold text-slate-900 mt-1">${formatCurrency(totalValue)}</div>
+          <div class="text-xs text-slate-500 mt-1">Combined valuation</div>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500">Est. Annual Commissions</div>
+          <div class="text-2xl font-extrabold text-indigo-600 mt-1">${formatCurrency(Math.round(totalComm))}</div>
+          <div class="text-xs text-slate-500 mt-1">Across active contracts</div>
+        </div>
+      `;
+
+      document.getElementById('dashboardRecentBody').innerHTML = players.slice(0, 6).map(p => `
+        <tr onclick="openDossier('${p.id}')" class="hover:bg-slate-50 cursor-pointer transition">
+          <td class="py-3 pr-3">
+            <div class="font-semibold text-slate-900">${p.name}</div>
+            <div class="text-xs text-slate-500">${p.sport} • ${p.club || 'Free Agent'}</div>
+          </td>
+          <td class="py-3 px-3 text-xs text-slate-600">
+            <div>${p.dob || '—'}</div>
+            <div class="text-slate-400">${calculateAge(p.dob)} yrs</div>
+          </td>
+          <td class="py-3 px-3 text-xs text-slate-600">
+            <div>${p.contactDate || 'Not logged'}</div>
+            ${p.responseDate ? `<div class="text-emerald-600">Replied: ${p.responseDate}</div>` : ''}
+          </td>
+          <td class="py-3 px-3">${responseBadge(p.responseStatus)}</td>
+          <td class="py-3 pl-3 text-right font-semibold text-slate-900">${formatCurrency(p.marketValue)}</td>
+        </tr>
+      `).join('');
+
+      const statuses = ['Responded', 'Awaiting Reply', 'Follow-up Needed', 'No Response'];
+      document.getElementById('responseBreakdown').innerHTML = statuses.map(st => {
+        const count = players.filter(p => p.responseStatus === st).length;
+        const pct = players.length ? Math.round((count / players.length) * 100) : 0;
+        return `
+          <div>
+            <div class="flex justify-between text-xs font-medium mb-1">
+              <span class="text-slate-700">${st}</span>
+              <span class="text-slate-500">${count} (${pct}%)</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-indigo-600 rounded-full" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const sports = [...new Set(players.map(p => p.sport))];
+      document.getElementById('sportBreakdown').innerHTML = sports.map(sp => {
+        const count = players.filter(p => p.sport === sp).length;
+        return `
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-medium text-slate-700">${sp}</span>
+            <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-semibold">${count} athletes</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderRoster() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase();
+      const sp = document.getElementById('sportFilter').value;
+      const st = document.getElementById('statusFilter').value;
+      const resp = document.getElementById('responseFilter').value;
+
+      const filtered = players.filter(p => {
+        const hay = `${p.name} ${p.club} ${p.phone} ${p.email} ${p.social} ${p.nationality}`.toLowerCase();
+        if (q && !hay.includes(q)) return false;
+        if (sp !== 'All' && p.sport !== sp) return false;
+        if (st !== 'All' && p.status !== st) return false;
+        if (resp !== 'All' && p.responseStatus !== resp) return false;
+        return true;
+      });
+
+      const tbody = document.getElementById('rosterTableBody');
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-10 text-center text-sm text-slate-500">No athletes match your current filters.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(p => {
+        const annualComm = Math.round(Number(p.salary || 0) * (Number(p.commission || 0) / 100));
+        return `
+          <tr class="hover:bg-slate-50/90 transition">
+            <td class="py-3.5 px-4 cursor-pointer" onclick="openDossier('${p.id}')">
+              <div class="font-bold text-slate-900 hover:text-indigo-600">${p.name}</div>
+              <div class="text-xs text-slate-500">${p.sport} • ${p.club || 'Free Agent'}</div>
+            </td>
+            <td class="py-3.5 px-4 text-xs">
+              <div class="font-medium text-slate-800">${p.dob || '—'}</div>
+              <div class="text-slate-500">${calculateAge(p.dob)} yrs • ${p.nationality || '—'}</div>
+            </td>
+            <td class="py-3.5 px-4 text-xs space-y-0.5">
+              <div class="font-medium text-slate-800">${p.phone || '—'}</div>
+              <div class="text-slate-500">${p.email || '—'}</div>
+              ${p.social ? `<div class="text-indigo-600 font-medium">${p.social}</div>` : ''}
+            </td>
+            <td class="py-3.5 px-4 text-xs space-y-1">
+              <div>${responseBadge(p.responseStatus)}</div>
+              <div class="text-slate-500">Contacted: <span class="font-medium text-slate-700">${p.contactDate || '—'}</span></div>
+              ${p.responseDate ? `<div class="text-emerald-600">Replied: ${p.responseDate}</div>` : ''}
+            </td>
+            <td class="py-3.5 px-4">${statusBadge(p.status)}</td>
+            <td class="py-3.5 px-4 text-right text-xs">
+              <div class="font-bold text-slate-900">${formatCurrency(p.marketValue)}</div>
+              <div class="text-slate-500">Comm: ${formatCurrency(annualComm)}/yr</div>
+            </td>
+            <td class="py-3.5 px-4 text-right space-x-1">
+              <button onclick="openDossier('${p.id}')" class="px-2.5 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg">Open</button>
+              <button onclick="openPlayerModal('${p.id}')" class="px-2.5 py-1.5 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg">Edit</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderContracts() {
+      const sorted = [...players].sort((a, b) => (a.contractEnd || '9999-12-31').localeCompare(b.contractEnd || '9999-12-31'));
+      const now = new Date();
+      document.getElementById('contractsTableBody').innerHTML = sorted.map(p => {
+        const comm = Math.round(Number(p.salary || 0) * (Number(p.commission || 0) / 100));
+        let remLabel = 'No date set';
+        let remClass = 'text-slate-500';
+        if (p.contractEnd) {
+          const days = Math.ceil((new Date(p.contractEnd) - now) / (1000 * 60 * 60 * 24));
+          if (days < 0) { remLabel = 'Expired'; remClass = 'text-rose-600 font-bold'; }
+          else if (days <= 180) { remLabel = `${days} days left`; remClass = 'text-amber-600 font-bold'; }
+          else { remLabel = `${Math.round(days / 30)} months`; remClass = 'text-emerald-600 font-medium'; }
+        }
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-4 font-semibold text-slate-900">${p.name}</td>
+            <td class="py-3 px-4 text-slate-600">${p.club || 'Free Agent'}</td>
+            <td class="py-3 px-4 text-slate-700">${p.contractEnd || '—'}</td>
+            <td class="py-3 px-4 text-xs ${remClass}">${remLabel}</td>
+            <td class="py-3 px-4 text-slate-700">${formatCurrency(p.salary)}</td>
+            <td class="py-3 px-4 text-slate-600">${p.commission || 0}%</td>
+            <td class="py-3 px-4 text-right font-bold text-indigo-600">${formatCurrency(comm)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderScouting() {
+      const stages = ['Prospect', 'Contacted', 'Negotiating', 'Signed'];
+      document.getElementById('scoutingBoard').innerHTML = stages.map(stage => {
+        const items = prospects.filter(pr => pr.stage === stage);
+        return `
+          <div class="bg-slate-100/80 rounded-2xl p-3.5 border border-slate-200/80 flex flex-col gap-3">
+            <div class="flex items-center justify-between px-1">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-700">${stage}</span>
+              <span class="text-xs font-bold bg-white text-slate-700 px-2 py-0.5 rounded-full border border-slate-200">${items.length}</span>
+            </div>
+            <div class="space-y-2.5">
+              ${items.map(pr => `
+                <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs space-y-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <div class="font-bold text-sm text-slate-900">${pr.name}</div>
+                      <div class="text-xs text-slate-500">${pr.sport} • ${pr.club || 'Unattached'}</div>
+                    </div>
+                    <button onclick="deleteProspect('${pr.id}')" class="text-xs text-slate-400 hover:text-rose-600">✕</button>
+                  </div>
+                  <div class="text-[11px] text-slate-600 space-y-0.5">
+                    <div>DOB: <span class="font-medium">${pr.dob || '—'}</span> (${calculateAge(pr.dob)} yrs)</div>
+                    <div>Contact: <span class="font-medium">${pr.phone || pr.email || '—'}</span></div>
+                    <div>Contacted: <span class="font-medium">${pr.contactDate || 'Not yet'}</span></div>
+                  </div>
+                  <div class="pt-1 flex items-center justify-between gap-2">
+                    ${responseBadge(pr.responseStatus)}
+                    ${stage !== 'Signed'
+                      ? `<button onclick="advanceProspect('${pr.id}')" class="text-[11px] font-semibold text-indigo-600 hover:underline">Next Stage →</button>`
+                      : `<button onclick="promoteProspect('${pr.id}')" class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-1 rounded-lg hover:bg-emerald-100">+ Move to Roster</button>`
+                    }
+                  </div>
+                </div>
+              `).join('') || `<div class="text-xs text-slate-400 text-center py-6">No leads in ${stage}</div>`}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openDossier(id) {
+      const p = players.find(item => item.id === id);
+      if (!p) return;
+      activeDossierId = id;
+      document.getElementById('dossierSportBadge').textContent = p.sport;
+      document.getElementById('dossierName').textContent = p.name;
+      document.getElementById('dossierSub').textContent = `${p.club || 'Free Agent'} • ${p.position || 'Athlete'} • ${p.nationality || ''}`;
+
+      document.getElementById('dossierContent').innerHTML = `
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
+            <div class="text-[11px] text-slate-500">Date of Birth & Age</div>
+            <div class="text-sm font-bold text-slate-900 mt-0.5">${p.dob || '—'} (${calculateAge(p.dob)} yrs)</div>
+          </div>
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
+            <div class="text-[11px] text-slate-500">Response Status</div>
+            <div class="mt-1">${responseBadge(p.responseStatus)}</div>
+          </div>
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
+            <div class="text-[11px] text-slate-500">Date of Contact</div>
+            <div class="text-sm font-bold text-slate-900 mt-0.5">${p.contactDate || 'Not recorded'}</div>
+          </div>
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
+            <div class="text-[11px] text-slate-500">Date of Response</div>
+            <div class="text-sm font-bold text-emerald-700 mt-0.5">${p.responseDate || 'Awaiting'}</div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-2 text-xs">
+          <div class="font-bold uppercase tracking-wider text-slate-400">Direct Contact Details</div>
+          <div class="flex justify-between py-1 border-b border-slate-100"><span class="text-slate-500">Phone / WhatsApp</span><span class="font-semibold text-slate-900">${p.phone || '—'}</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-100"><span class="text-slate-500">Email</span><span class="font-semibold text-slate-900">${p.email || '—'}</span></div>
+          <div class="flex justify-between py-1"><span class="text-slate-500">Instagram / Social</span><span class="font-semibold text-indigo-600">${p.social || '—'}</span></div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-2 text-xs">
+          <div class="font-bold uppercase tracking-wider text-slate-400">Contract & Financials</div>
+          <div class="flex justify-between py-1 border-b border-slate-100"><span class="text-slate-500">Status</span><span>${statusBadge(p.status)}</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-100"><span class="text-slate-500">Contract Expiry</span><span class="font-semibold">${p.contractEnd || '—'}</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-100"><span class="text-slate-500">Market Valuation</span><span class="font-semibold">${formatCurrency(p.marketValue)}</span></div>
+          <div class="flex justify-between py-1"><span class="text-slate-500">Annual Salary (${p.commission || 0}% fee)</span><span class="font-semibold">${formatCurrency(p.salary)}</span></div>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="font-bold uppercase tracking-wider text-xs text-slate-400">Agent Call & Outreach Log</div>
+          <div class="flex gap-2">
+            <input id="newNoteInput" type="text" placeholder="Log call summary, reply details, or next step..." class="flex-1 px-3 py-2 text-xs border border-slate-300 rounded-xl">
+            <button onclick="addDossierNote()" class="px-3.5 py-2 text-xs font-semibold text-white bg-slate-900 rounded-xl hover:bg-slate-800">Add</button>
+          </div>
+          <div class="space-y-2">
+            ${(p.notes || []).map(n => `
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 text-xs">
+                <div class="text-[11px] font-semibold text-indigo-600 mb-0.5">${n.date}</div>
+                <div class="text-slate-700">${n.text}</div>
+              </div>
+            `).join('') || '<div class="text-xs text-slate-400">No notes logged yet.</div>'}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('dossierEditBtn').onclick = () => { closeDossier(); openPlayerModal(id); };
+      document.getElementById('dossierDeleteBtn').onclick = () => deletePlayer(id);
+
+      document.getElementById('dossierBackdrop').classList.remove('hidden');
+      document.getElementById('dossierDrawer').classList.remove('translate-x-full');
+    }
+
+    function closeDossier() {
+      document.getElementById('dossierBackdrop').classList.add('hidden');
+      document.getElementById('dossierDrawer').classList.add('translate-x-full');
+    }
+
+    function addDossierNote() {
+      const input = document.getElementById('newNoteInput');
+      const text = input.value.trim();
+      if (!text || !activeDossierId) return;
+      const p = players.find(item => item.id === activeDossierId);
+      if (!p) return;
+      p.notes = p.notes || [];
+      p.notes.unshift({ date: new Date().toISOString().slice(0, 10), text });
+      persistData();
+      openDossier(activeDossierId);
+    }
+
+    function openPlayerModal(id = null) {
+      const form = document.getElementById('playerForm');
+      form.reset();
+      document.getElementById('pId').value = id || '';
+      document.getElementById('playerModalTitle').textContent = id ? 'Edit Athlete Profile & Outreach' : 'Add New Player';
+
+      if (id) {
+        const p = players.find(item => item.id === id);
+        if (p) {
+          document.getElementById('pName').value = p.name || '';
+          document.getElementById('pDob').value = p.dob || '';
+          document.getElementById('pNationality').value = p.nationality || '';
+          document.getElementById('pSport').value = p.sport || 'Football';
+          document.getElementById('pPosition').value = p.position || '';
+          document.getElementById('pClub').value = p.club || '';
+          document.getElementById('pPhone').value = p.phone || '';
+          document.getElementById('pEmail').value = p.email || '';
+          document.getElementById('pSocial').value = p.social || '';
+          document.getElementById('pContactDate').value = p.contactDate || '';
+          document.getElementById('pResponseStatus').value = p.responseStatus || 'Awaiting Reply';
+          document.getElementById('pResponseDate').value = p.responseDate || '';
+          document.getElementById('pStatus').value = p.status || 'Active';
+          document.getElementById('pContractEnd').value = p.contractEnd || '';
+          document.getElementById('pMarketValue').value = p.marketValue || 0;
+          document.getElementById('pSalary').value = p.salary || 0;
+          document.getElementById('pCommission').value = p.commission || 10;
+        }
+      } else {
+        document.getElementById('pContactDate').value = new Date().toISOString().slice(0, 10);
+      }
+
+      document.getElementById('playerModal').classList.remove('hidden');
+      document.getElementById('playerModal').classList.add('flex');
+    }
+
+    function closePlayerModal() {
+      document.getElementById('playerModal').classList.add('hidden');
+      document.getElementById('playerModal').classList.remove('flex');
+    }
+
+    function savePlayer(e) {
+      e.preventDefault();
+      const id = document.getElementById('pId').value;
+      const existing = id ? players.find(item => item.id === id) : null;
+
+      const record = {
+        id: id || 'pl-' + Date.now(),
+        name: document.getElementById('pName').value.trim(),
+        dob: document.getElementById('pDob').value,
+        nationality: document.getElementById('pNationality').value.trim(),
+        sport: document.getElementById('pSport').value,
+        position: document.getElementById('pPosition').value.trim(),
+        club: document.getElementById('pClub').value.trim(),
+        phone: document.getElementById('pPhone').value.trim(),
+        email: document.getElementById('pEmail').value.trim(),
+        social: document.getElementById('pSocial').value.trim(),
+        contactDate: document.getElementById('pContactDate').value,
+        responseStatus: document.getElementById('pResponseStatus').value,
+        responseDate: document.getElementById('pResponseDate').value,
+        status: document.getElementById('pStatus').value,
+        contractEnd: document.getElementById('pContractEnd').value,
+        marketValue: Number(document.getElementById('pMarketValue').value || 0),
+        salary: Number(document.getElementById('pSalary').value || 0),
+        commission: Number(document.getElementById('pCommission').value || 10),
+        notes: existing ? existing.notes : []
+      };
+
+      if (existing) {
+        players = players.map(item => item.id === id ? record : item);
+      } else {
+        players.unshift(record);
+      }
+
+      persistData();
+      closePlayerModal();
+      renderAll();
+    }
+
+    function deletePlayer(id) {
+      if (!confirm('Remove this athlete from Origami Sport Agency?')) return;
+      players = players.filter(p => p.id !== id);
+      persistData();
+      closeDossier();
+      renderAll();
+    }
+
+    function openProspectModal() {
+      document.getElementById('prContactDate').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('prospectModal').classList.remove('hidden');
+      document.getElementById('prospectModal').classList.add('flex');
+    }
+
+    function closeProspectModal() {
+      document.getElementById('prospectModal').classList.add('hidden');
+      document.getElementById('prospectModal').classList.remove('flex');
+    }
+
+    function saveProspect(e) {
+      e.preventDefault();
+      prospects.unshift({
+        id: 'pr-' + Date.now(),
+        name: document.getElementById('prName').value.trim(),
+        dob: document.getElementById('prDob').value,
+        sport: document.getElementById('prSport').value,
+        club: document.getElementById('prClub').value.trim(),
+        phone: document.getElementById('prPhone').value.trim(),
+        email: document.getElementById('prEmail').value.trim(),
+        contactDate: document.getElementById('prContactDate').value,
+        responseStatus: document.getElementById('prResponseStatus').value,
+        stage: document.getElementById('prStage').value
+      });
+      persistData();
+      closeProspectModal();
+      renderAll();
+    }
+
+    function advanceProspect(id) {
+      const order = ['Prospect', 'Contacted', 'Negotiating', 'Signed'];
+      prospects = prospects.map(pr => {
+        if (pr.id !== id) return pr;
+        const idx = order.indexOf(pr.stage);
+        return { ...pr, stage: order[Math.min(idx + 1, order.length - 1)] };
+      });
+      persistData();
+      renderAll();
+    }
+
+    function promoteProspect(id) {
+      const pr = prospects.find(item => item.id === id);
+      if (!pr) return;
+      players.unshift({
+        id: 'pl-' + Date.now(),
+        name: pr.name,
+        dob: pr.dob,
+        nationality: '',
+        sport: pr.sport,
+        position: '',
+        club: pr.club,
+        phone: pr.phone,
+        email: pr.email.includes('@') && pr.email.includes('.') ? pr.email : '',
+        social: pr.email.startsWith('@') ? pr.email : '',
+        contactDate: pr.contactDate,
+        responseStatus: pr.responseStatus || 'Responded',
+        responseDate: new Date().toISOString().slice(0, 10),
+        status: 'Active',
+        contractEnd: '',
+        marketValue: 250000,
+        salary: 60000,
+        commission: 10,
+        notes: [{ date: new Date().toISOString().slice(0, 10), text: 'Promoted from Scouting Pipeline.' }]
+      });
+      prospects = prospects.filter(item => item.id !== id);
+      persistData();
+      renderAll();
+      switchTab('roster');
+    }
+
+    function deleteProspect(id) {
+      prospects = prospects.filter(item => item.id !== id);
+      persistData();
+      renderAll();
+    }
+
+    function exportCSV() {
+      const headers = ['Name', 'DOB', 'Age', 'Nationality', 'Sport', 'Club', 'Phone', 'Email', 'Social', 'Date of Contact', 'Response Status', 'Date of Response', 'Contract Status', 'Contract End', 'Market Value EUR', 'Salary EUR', 'Commission %'];
+      const rows = players.map(p => [
+        p.name, p.dob, calculateAge(p.dob), p.nationality, p.sport, p.club,
+        p.phone, p.email, p.social, p.contactDate, p.responseStatus, p.responseDate,
+        p.status, p.contractEnd, p.marketValue, p.salary, p.commission
+      ].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
+
+      const blob = new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'origami-sport-agency-players.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
